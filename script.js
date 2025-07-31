@@ -2,6 +2,7 @@
 
 /* VARIABLES */
 let catcher, fallingObject;
+let score = 0;
 
 /* PRELOAD LOADS FILES */
 function preload(){
@@ -45,7 +46,7 @@ function draw() {
     catcher.vel.x = -3;
     
   } else if (kb.pressing('right')) {
-    catcher.vel.y = 3;
+    catcher.vel.x = 3;
   } else {
     catcher.vel.x = 0;
   }
@@ -61,5 +62,11 @@ function draw() {
     fallingObject.x = random(width);
     fallingObject.vel.y = random(1,5);
     fallingObject.direction = 'down';
+    score = score + 1;
   }
+
+  //Draw the score to screen
+  fill(0, 128, 128);
+  textSize(20);
+  text('Score = ' + score, 10, 30);
 }
