@@ -73,6 +73,11 @@ function draw() {
   textSize(20);
   text('Score = ' + score, 10, 30);
 
-  //If 
-  if ()
+  //If score reaches -5, show game over message
+  if (score <= -5) {
+    fill(255, 0, 0);
+    textSize(25);
+    text('GAME OVER!', width/2 - 70, height/2 + 30); 
+    noLoop();
+  }
 }
