@@ -38,7 +38,7 @@ function draw() {
     fallingObject.y = 0;
     fallingObject.x = random(width);
     fallingObject.vel.y = random(1,5);
-    
+    score = score -1;
   }
 
   //Move catcher
@@ -56,6 +56,8 @@ function draw() {
   } else if (catcher.x > 350) {
     catcher.x = 350;
   }
+ 
+  
    //If fallingObject collides with catcher, move back to random position at top
   if (fallingObject.collides(catcher)) {
     fallingObject.y = 0;
@@ -65,8 +67,12 @@ function draw() {
     score = score + 1;
   }
 
+
   //Draw the score to screen
   fill(0, 128, 128);
   textSize(20);
   text('Score = ' + score, 10, 30);
+
+  //If 
+  if ()
 }
