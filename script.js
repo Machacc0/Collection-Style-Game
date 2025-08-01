@@ -20,7 +20,7 @@ function setup() {
   //Create catcher 
   catcher = new Sprite(200,380,100,20,
   'k');
-  catcher.color = color(95,158,160);
+  catcher.addImage(catcherImg, 95, 158, 160);
   
   //Create first falling object
   firstFallingObject = new Sprite(100,0,10);
