@@ -15,21 +15,25 @@ function preload(){
 /* SETUP RUNS ONCE */
 function setup() {
   createCanvas(400,400);
-  
+
+  //Resize images
+  catcherImg.resize(80, 0);
+  firstFallingObjectImg.resize(60, 0);
+  secondFallingObjectImg.resize(60, 0);
   
   //Create catcher 
-  catcher = new Sprite(200,380,100,20,
+  catcher = new Sprite(catcherImg, 200,370,
   'k');
-  catcher.addImage(catcherImg, 95, 158, 160);
+  catcher.color = color(95,158,160);
   
   //Create first falling object
-  firstFallingObject = new Sprite(100,0,10);
+  firstFallingObject = new Sprite(firstFallingObjectImg, 300,0);
   firstFallingObject.color = color(0,128,128);
   firstFallingObject.vel.y = 2;
   firstFallingObject.rotationLock = true;
 
   //Create second falling object
-  secondFallingObject = new Sprite(300,0,12);
+  secondFallingObject = new Sprite(secondFallingObjectImg, 300,0);
   secondFallingObject.color = color(255,0,0);
   secondFallingObject.vel.y = 3;
   secondFallingObject.rotationLock = true;
@@ -60,7 +64,7 @@ function draw() {
     secondFallingObject.y = 0;
     secondFallingObject.x = random(width);
     secondFallingObject.vel.y = random(1,5);
-    score = score - 1;
+    score = score + 1;
   }
 
   //Move catcher
