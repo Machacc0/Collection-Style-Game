@@ -1,7 +1,8 @@
 //Move the catcher with the left and right arrow keys to catch the falling objects. 
 
 /* VARIABLES */
-let catcher, fallingObject;
+let catcher, firstFallingObject;
+let catcher, secondFallingObject;
 let score = 0;
 
 /* PRELOAD LOADS FILES */
