@@ -1,8 +1,7 @@
 //Move the catcher with the left and right arrow keys to catch the falling objects. 
 
 /* VARIABLES */
-let catcher, firstFallingObject;
-let catcher, secondFallingObject;
+let catcher, firstFallingObject, secondFallingObject;
 let score = 0;
 
 /* PRELOAD LOADS FILES */
@@ -24,6 +23,17 @@ function setup() {
   fallingObject = new Sprite(100,0,10);
   fallingObject.color = color(0,128,128);
   fallingObject.vel.y = 2;
+  //Create first falling object
+  firstFallingObject = new Sprite(100,0,10);
+  firstFallingObject.color = color(0,128,128);
+  firstFallingObject.vel.y = 2;
+  firstFallingObject.rotationLock = true;
+
+  //Create second falling object
+  secondFallingObject = new Sprite(300,0,12);
+  secondFallingObject.color = color(255,0,0);
+  secondFallingObject.vel.y = 3;
+  secondFallingObject.rotationLock = true;
 }
 
 /* DRAW LOOP REPEATS */
