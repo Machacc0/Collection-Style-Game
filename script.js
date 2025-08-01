@@ -3,10 +3,13 @@
 /* VARIABLES */
 let catcher, firstFallingObject, secondFallingObject;
 let score = 0;
-
+let backgroundImg, catcherImg, firstFallingObjectImg, secondFallingObjectImg;
 /* PRELOAD LOADS FILES */
 function preload(){
-  
+  backgroundImg = 
+  catcherImg =
+  firstFallingObjectImg =
+  secondFallingObjectImg = 
 }
 
 /* SETUP RUNS ONCE */
