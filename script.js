@@ -6,10 +6,10 @@ let score = 0;
 let backgroundImg, catcherImg, firstFallingObjectImg, secondFallingObjectImg;
 /* PRELOAD LOADS FILES */
 function preload(){
-  backgroundImg = 
-  catcherImg =
-  firstFallingObjectImg =
-  secondFallingObjectImg = 
+  backgroundImg = loadImage('assets/Libary.jpg');
+  catcherImg = loadImage('assets/Think.jpg');
+  firstFallingObjectImg = loadImage('assets/book.png');
+  secondFallingObjectImg = ('assets/pile.png')
 }
 
 /* SETUP RUNS ONCE */
@@ -38,6 +38,10 @@ function setup() {
 /* DRAW LOOP REPEATS */
 function draw() {
   background(224,224,224);
+  
+  //Draw background image
+  image(backgroundImg, 224, 224, 224);
+  
   // Draw directions to screen
   fill(0);
   textSize(12);
