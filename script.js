@@ -49,7 +49,7 @@ function draw() {
   // Draw directions to screen
   fill(255);
   textSize(12);
-  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nbooks before a \n magic exam happening \ntomorrow.", width-100, 20);
+  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nbooks to pass a \n magic exam \ntoday.", width-100, 20);
 
   //If firstFallingObject reaches bottom, move back to top
   if (firstFallingObject.y >= height) {
@@ -112,7 +112,7 @@ function draw() {
 
 
   //Draw the score to screen
-  fill(255, 128, 128);
+  fill(255, 5, 5);
   textSize(20);
   text('Score = ' + score, 10, 30);
 
