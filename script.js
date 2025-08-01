@@ -9,7 +9,7 @@ function preload(){
   backgroundImg = loadImage('assets/Libary.jpg');
   catcherImg = loadImage('assets/Think.jpg');
   firstFallingObjectImg = loadImage('assets/book.png');
-  secondFallingObjectImg = loadImage('assets/pile.png');
+  secondFallingObjectImg = ('assets/pile.png')
 }
 
 /* SETUP RUNS ONCE */
@@ -20,29 +20,27 @@ function setup() {
   //Create catcher 
   catcher = new Sprite(200,380,100,20,
   'k');
-  catcher.addImage(catcherImg);
+  catcher.color = color(95,158,160);
   
   //Create first falling object
-  firstFallingObject = new Sprite(100,0,30);
-  firstFallingObject.addImage(firstFallingObjectImg);
+  firstFallingObject = new Sprite(100,0,10);
+  firstFallingObject.color = color(0,128,128);
   firstFallingObject.vel.y = 2;
   firstFallingObject.rotationLock = true;
 
   //Create second falling object
-  secondFallingObject = new Sprite(300,0,30);
-  secondFallingObject.addImage(secondFallingObjectImg);
+  secondFallingObject = new Sprite(300,0,12);
+  secondFallingObject.color = color(255,0,0);
   secondFallingObject.vel.y = 3;
   secondFallingObject.rotationLock = true;
 }
 
 /* DRAW LOOP REPEATS */
 function draw() {
-  // Use the background image instead of solid color
-  if (backgroundImg) {
-    image(backgroundImg, 0, 0, width, height);
-  } else {
-    background(224,224,224);
-  }
+  background(224,224,224);
+  
+  //Draw background image
+  image(backgroundImg, 224, 224, 224);
   
   // Draw directions to screen
   fill(0);
