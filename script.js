@@ -9,7 +9,7 @@ function preload(){
   backgroundImg = loadImage('assets/Libary.jpg');
   catcherImg = loadImage('assets/Think.jpg');
   firstFallingObjectImg = loadImage('assets/book.png');
-  secondFallingObjectImg = ('assets/pile.png')
+  secondFallingObjectImg = loadImage('assets/pile.png');
 }
 
 /* SETUP RUNS ONCE */
@@ -40,7 +40,7 @@ function draw() {
   background(224,224,224);
   
   //Draw background image
-  image(backgroundImg, 224, 224, 224);
+  image(backgroundImg, 0, 0, width, height);
   
   // Draw directions to screen
   fill(0);
