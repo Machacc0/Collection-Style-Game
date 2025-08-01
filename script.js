@@ -43,7 +43,7 @@ function draw() {
   image(backgroundImg, 0, 0, width, height);
   
   // Draw directions to screen
-  fill(0);
+  fill(255);
   textSize(12);
   text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nobjects.", width-100, 20);
 
@@ -108,7 +108,7 @@ function draw() {
 
 
   //Draw the score to screen
-  fill(0, 128, 128);
+  fill(255, 128, 128);
   textSize(20);
   text('Score = ' + score, 10, 30);
 
