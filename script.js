@@ -27,7 +27,7 @@ function setup() {
   catcher.color = color(95,158,160);
   
   //Create first falling object
-  firstFallingObject = new Sprite(firstFallingObjectImg, 300,0);
+  firstFallingObject = new Sprite(firstFallingObjectImg, 500,0);
   firstFallingObject.color = color(0,128,128);
   firstFallingObject.vel.y = 2;
   firstFallingObject.rotationLock = true;
@@ -49,7 +49,7 @@ function draw() {
   // Draw directions to screen
   fill(255);
   textSize(12);
-  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nobjects.", width-100, 20);
+  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nbooks before an \nexam coming up \ntomorrow.", width-100, 20);
 
   //If firstFallingObject reaches bottom, move back to top
   if (firstFallingObject.y >= height) {
@@ -119,8 +119,8 @@ function draw() {
   //If score reaches -5, show game over message
   if (score <= -5) {
     fill(255, 0, 0);
-    textSize(25);
-    text('GAME OVER!', width/2 - 70, height/2 + 30); 
+    textSize(30);
+    text('YOU LOOSE!', width/2 - 70, height/2 + 30); 
     noLoop();
   }
 }
