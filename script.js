@@ -4,6 +4,7 @@
 let catcher, firstFallingObject, secondFallingObject;
 let score = 0;
 let backgroundImg, catcherImg, firstFallingObjectImg, secondFallingObjectImg;
+let backgroundMusic;
 
 /* PRELOAD LOADS FILES */
 function preload(){
@@ -11,6 +12,7 @@ function preload(){
   catcherImg = loadImage('assets/Think.jpg');
   firstFallingObjectImg = loadImage('assets/book.png');
   secondFallingObjectImg = loadImage('assets/pile.png');
+  backgroundMusic = loadSound('assets/audio.mp4');
 }
 
 /* SETUP RUNS ONCE */
@@ -133,11 +135,12 @@ function draw() {
   
   //If score reaches 10, show game clear message
   if (score >= 10) {
-    fill('green');
+    fill(' green');
     textFont('Impact');
     textStyle(BOLD);
     textAlign(CENTER, CENTER);
     textSize(35);
     text('YOU WIN!', width/2, height/2);
+    noLoop();
   }
 }
