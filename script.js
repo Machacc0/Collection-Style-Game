@@ -19,6 +19,10 @@ function preload(){
 function setup() {
   createCanvas(400,400);
 
+  //Start background music
+  backgroundMusic.loop();
+  backgroundMusic.setVolume(0.3);
+
   //Resize images
   catcherImg.resize(80, 0);
   firstFallingObjectImg.resize(60, 0);
