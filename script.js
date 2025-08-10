@@ -20,12 +20,12 @@ function setup() {
   catcherImg.resize(80, 0);
   firstFallingObjectImg.resize(60, 0);
   secondFallingObjectImg.resize(60, 0);
-  
+
   //Create catcher 
   catcher = new Sprite(catcherImg, 200,370,
   'k');
   catcher.color = color(95,158,160);
-  
+
   //Create first falling object
   firstFallingObject = new Sprite(firstFallingObjectImg, 500,0);
   firstFallingObject.color = color(0,128,128);
@@ -42,10 +42,10 @@ function setup() {
 /* DRAW LOOP REPEATS */
 function draw() {
   background(224,224,224);
-  
+
   //Draw background image
   image(backgroundImg, 0, 0, width, height);
-  
+
   // Draw directions to screen
   fill(255);
   textFont('Lobster');
@@ -71,7 +71,7 @@ function draw() {
   //Move catcher
   if (kb.pressing('left')) {
     catcher.vel.x = -3;
-    
+
   } else if (kb.pressing('right')) {
     catcher.vel.x = 3;
   } else {
@@ -83,8 +83,8 @@ function draw() {
   } else if (catcher.x > 350) {
     catcher.x = 350;
   }
- 
-  
+
+
    //If firstFallingObject collides with catcher, move back to random position at top
   if (firstFallingObject.collides(catcher)) {
     firstFallingObject.y = 0;
