@@ -147,7 +147,6 @@ function youWin() {
 
   //Display win message
   fill(0, 255, 0);
-  textFont('Impact');
   textAlign(CENTER, CENTER);
   textSize(35);
   text('YOU WIN!', width/2, height/2);
