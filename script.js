@@ -118,6 +118,11 @@ function draw() {
   textSize(25);
   text('Score = ' + score, 10, 30);
 
+  //If score reaches 5, show win message
+  if (score >= 5) {
+    youWin();
+  }
+
   //If score reaches -5, show game over message
   if (score <= -5) {
     fill(255, 0, 0);
@@ -128,4 +133,52 @@ function draw() {
     text('YOU FAILED!', width/2, height/2); 
     noLoop();
   }
+}
+
+//Function to handle winning state
+function youWin() {
+  //Move sprites off screen
+  catcher.x = -100;
+  catcher.y = -100;
+  firstFallingObject.x = -100;
+  firstFallingObject.y = -100;
+  secondFallingObject.x = -100;
+  secondFallingObject.y = -100;
+  
+  //Display win message
+  fill(0, 255, 0);
+  textFont('Impact');
+  textStyle(BOLD);
+  textAlign(CENTER, CENTER);
+  textSize(35);
+  text('YOU WIN!', width/2, height/2);
+  textSize(20);
+  text('Click to restart', width/2, height/2 + 50);
+  
+  //Check for restart
+  if (mouseIsPressed) {
+    restart();
+  }
+}
+
+//Function to restart the game
+function restart() {
+  //Reset score
+  score = 0;
+  
+  //Reset catcher position
+  catcher.x = 200;
+  catcher.y = 370;
+  
+  //Reset first falling object
+  firstFallingObject.y = 0;
+  firstFallingObject.x = random(width);
+  firstFallingObject.vel.y = random(1, 5);
+  firstFallingObject.direction = 'down';
+  
+  //Reset second falling object
+  secondFallingObject.y = 0;
+  secondFallingObject.x = random(width);
+  secondFallingObject.vel.y = random(1, 5);
+  secondFallingObject.direction = 'down';
 }
