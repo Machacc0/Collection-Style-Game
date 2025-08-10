@@ -48,8 +48,9 @@ function draw() {
   
   // Draw directions to screen
   fill(255);
-  textSize(12);
-  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nbooks to pass a \n magic exam \ntoday.", width-100, 20);
+  textFont('Lobster');
+  textSize(16);
+  text("Move the catcher with the \nleft and right arrow keys \nto catch the falling books \nto pass the magic exam.", width/2 + 15, 20);
 
   //If firstFallingObject reaches bottom, move back to top
   if (firstFallingObject.y >= height) {
@@ -113,7 +114,8 @@ function draw() {
 
   //Draw the score to screen
   fill(255, 5, 5);
-  textSize(20);
+  textFont('Lobster');
+  textSize(25);
   text('Score = ' + score, 10, 30);
 
   //If score reaches -5, show game over message
@@ -123,7 +125,7 @@ function draw() {
     textStyle(BOLD);
     textAlign(CENTER, CENTER);
     textSize(35);
-    text('YOU LOOSE!', width/2, height/2); 
+    text('YOU FAILED!', width/2, height/2); 
     noLoop();
   }
 }
