@@ -129,53 +129,56 @@ function draw() {
     noLoop();
   }
 
-  //If score reaches 10, show you won message
-  if (score >= 10) {
+  //If score reaches 5, show you won message
+  if (score >= 5) {
     youWin();
-    //Draw sprites off screen
-    catcher.x = 100;
-    catcher.y = -100;
-    firstFallingObject.x = 100;
-    firstFallingObject.y = -100;
-    secondFallingObject.x = 100;
-    secondFallingObject.y = -100;
-
-    //Display win message
-    fill('green');
-    textFont('impact');
-    textStyle(bold);
-    textAlign(center, center);
-    textSize(35);
-    text('YOU WIN!', width/2, height/2);
-    textSize(20);
-    text('Click to Restart', width/2, height/2);
-
-    //Check for mouse press to restart
-    if (mouseIsPressed) {
-      restart();
-    }
-    //Function to restart the game
-    function restart() {
-      //Reset score to zero
-      score = 0;
-
-      //Place catcher to original position
-      catcher.x = 200;
-      catcher.y = 370;
-
-      //Reset first falling object
-      firstFallingObject.y = 0;
-      firstFallingObject.x = random(width);
-      firstFallingObject.vel.y = random(1, 5);
-      firstFallingObject.direction = 'down';
-
-      //Reset second falling object
-      secondFallingObject.y = 0;
-      secondFallingObject.x = random(width);
-      secondFallingObject.vel.y = random(1, 5);
-      secondFallingObject.direction = 'down';
-    }
-    }
   }
+}
 
+//Function to handle winning state
+function youWin() {
+  //Draw sprites off screen
+  catcher.x = -100;
+  catcher.y = -100;
+  firstFallingObject.x = -100;
+  firstFallingObject.y = -100;
+  secondFallingObject.x = -100;
+  secondFallingObject.y = -100;
+
+  //Display win message
+  fill(0, 255, 0);
+  textFont('Impact');
+  textStyle(BOLD);
+  textAlign(CENTER, CENTER);
+  textSize(35);
+  text('YOU WIN!', width/2, height/2);
+  textSize(20);
+  text('Click to restart', width/2, height/2 + 50);
+
+  //Check for mouse press to restart
+  if (mouseIsPressed) {
+    restart();
+  }
+}
+
+//Function to restart the game
+function restart() {
+  //Reset score to zero
+  score = 0;
+
+  //Place catcher at original position
+  catcher.x = 200;
+  catcher.y = 370;
+
+  //Reset first falling object
+  firstFallingObject.y = 0;
+  firstFallingObject.x = random(width);
+  firstFallingObject.vel.y = random(1, 5);
+  firstFallingObject.direction = 'down';
+
+  //Reset second falling object
+  secondFallingObject.y = 0;
+  secondFallingObject.x = random(width);
+  secondFallingObject.vel.y = random(1, 5);
+  secondFallingObject.direction = 'down';
 }
