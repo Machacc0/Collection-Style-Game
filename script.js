@@ -4,6 +4,7 @@
 let catcher, firstFallingObject, secondFallingObject;
 let score = 0;
 let backgroundImg, catcherImg, firstFallingObjectImg, secondFallingObjectImg;
+
 /* PRELOAD LOADS FILES */
 function preload(){
   backgroundImg = loadImage('assets/Libary.jpg');
@@ -20,6 +21,7 @@ function setup() {
   catcherImg.resize(80, 0);
   firstFallingObjectImg.resize(60, 0);
   secondFallingObjectImg.resize(60, 0);
+  
   
   //Create catcher 
   catcher = new Sprite(catcherImg, 200,370,
@@ -128,7 +130,14 @@ function draw() {
     text('YOU FAILED!', width/2, height/2); 
     noLoop();
   }
-
-
-
+  
+  //If score reaches 10, show game clear message
+  if (score >= 10) {
+    fill('green');
+    textFont('Impact');
+    textStyle(BOLD);
+    textAlign(CENTER, CENTER);
+    textSize(35);
+    text('YOU WIN!', width/2, height/2);
+  }
 }
