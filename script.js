@@ -123,21 +123,55 @@ function draw() {
   //If score reaches -5, show game over message
   if (score <= -5) {
     fill(255, 0, 0);
-    textFont('Impact');
-    textStyle(BOLD);
     textAlign(CENTER, CENTER);
     textSize(35);
-    text('YOU FAILED!', width/2, height/2); 
+    text('YOU FAILED!', width/2, height/2);
+    textSize(20);
+    text('Click to restart', width/2, height/2 + 50);
+    
+    //Check if mouse is pressed to restart
+    if (mouseIsPressed) {
+      //Reset the game
+      score = 0;
+      catcher.x = 200;
+      catcher.y = 380;
+      firstFallingObject.y = 0;
+      firstFallingObject.x = random(width);
+      firstFallingObject.vel.y = random(1, 5);
+      firstFallingObject.direction = 'down';
+      secondFallingObject.y = 0;
+      secondFallingObject.x = random(width);
+      secondFallingObject.vel.y = random(1, 5);
+      secondFallingObject.direction = 'down';
+      loop();
+    }
     noLoop();
   }
   
   //If score reaches 10, show game clear message
   if (score >= 10) {
     fill('green');
-    textFont('Impact');
-    textStyle(BOLD);
     textAlign(CENTER, CENTER);
     textSize(35);
     text('YOU WIN!', width/2, height/2);
+    textSize(20);
+    text('Click to restart', width/2, height/2 + 50);
+    
+    //Check if mouse is pressed to restart
+    if (mouseIsPressed) {
+      //Reset the game
+      score = 0;
+      catcher.x = 200;
+      catcher.y = 380;
+      firstFallingObject.y = 0;
+      firstFallingObject.x = random(width);
+      firstFallingObject.vel.y = random(1, 5);
+      firstFallingObject.direction = 'down';
+      secondFallingObject.y = 0;
+      secondFallingObject.x = random(width);
+      secondFallingObject.vel.y = random(1, 5);
+      secondFallingObject.direction = 'down';
+      loop();
+    }
   }
 }
