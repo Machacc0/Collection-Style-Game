@@ -166,19 +166,20 @@ function restart() {
   //Reset score
   score = 0;
   
-  //Reset catcher position
+  //Reset catcher position (match setup values)
   catcher.x = 200;
   catcher.y = 370;
+  catcher.vel.x = 0;
   
-  //Reset first falling object
+  //Reset first falling object (match setup values)
+  firstFallingObject.x = 500;
   firstFallingObject.y = 0;
-  firstFallingObject.x = random(width);
-  firstFallingObject.vel.y = random(1, 5);
+  firstFallingObject.vel.y = 2;
   firstFallingObject.direction = 'down';
   
-  //Reset second falling object
+  //Reset second falling object (match setup values)
+  secondFallingObject.x = 300;
   secondFallingObject.y = 0;
-  secondFallingObject.x = random(width);
-  secondFallingObject.vel.y = random(1, 5);
+  secondFallingObject.vel.y = 3;
   secondFallingObject.direction = 'down';
 }
