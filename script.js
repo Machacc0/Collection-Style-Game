@@ -50,7 +50,7 @@ function draw() {
   fill(255);
   textFont('Lobster');
   textSize(16);
-  text("Move the catcher with the \nleft and right arrow keys \nto catch the falling books \nto pass the magic exam.", width/2 + 15, 20);
+  text("Move the catcher with the \nleft and right arrow keys \nto catch the falling books \nto pass a \n magic exam \ntoday.", width/2 + 15, 20);
 
   //If firstFallingObject reaches bottom, move back to top
   if (firstFallingObject.y >= height) {
@@ -116,12 +116,7 @@ function draw() {
   fill(255, 5, 5);
   textFont('Lobster');
   textSize(25);
-  text('Score = ' + score, 10, 30);
-
-  //If score reaches 5, show win message
-  if (score >= 5) {
-    youWin();
-  }
+  text('Score = ' + score, - score, 10, 30);
 
   //If score reaches -5, show game over message
   if (score <= -5) {
@@ -133,53 +128,15 @@ function draw() {
     text('YOU FAILED!', width/2, height/2); 
     noLoop();
   }
-}
 
-//Function to handle winning state
-function youWin() {
-  //Move sprites off screen
-  catcher.x = -100;
-  catcher.y = -100;
-  firstFallingObject.x = -100;
-  firstFallingObject.y = -100;
-  secondFallingObject.x = -100;
-  secondFallingObject.y = -100;
-  
-  //Display win message
-  fill(0, 255, 0);
-  textFont('Impact');
-  textStyle(BOLD);
-  textAlign(CENTER, CENTER);
-  textSize(35);
-  text('YOU WIN!', width/2, height/2);
-  textSize(20);
-  text('Click to restart', width/2, height/2 + 50);
-  
-  //Check for restart
-  if (mouseIsPressed) {
-    restart();
+  //If score reaches 10, show you won message
+  if (score >= 10) {
+    fill('green');
+    textFont('impact');
+    textStyle(Bold);
+    textAlign(CENTER, CENTER);
+    textSize(35);
+    text('YOU WON!', width/2, height/2);
+    
   }
-}
-
-//Function to restart the game
-function restart() {
-  //Reset score
-  score = 0;
-  
-  //Reset catcher position (match setup values)
-  catcher.x = 200;
-  catcher.y = 370;
-  catcher.vel.x = 0;
-  
-  //Reset first falling object (match setup values)
-  firstFallingObject.x = 500;
-  firstFallingObject.y = 0;
-  firstFallingObject.vel.y = 2;
-  firstFallingObject.direction = 'down';
-  
-  //Reset second falling object (match setup values)
-  secondFallingObject.x = 300;
-  secondFallingObject.y = 0;
-  secondFallingObject.vel.y = 3;
-  secondFallingObject.direction = 'down';
 }
